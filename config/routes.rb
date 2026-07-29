@@ -15,6 +15,7 @@ Rails.application.routes.draw do
 
   resources :bowls do
     resources :scraps, except: [:destroy]
+    resource :tick_tick_sync, only: :create
   end
 
   delete 'bowls/:bowl_id/scraps/:id', :to => 'bowls#remove_scrap_from_bowl'
