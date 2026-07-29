@@ -15,8 +15,10 @@ class TickTickSync
   private
 
   def sync_tasks(tasks)
-    tasks.each { |task| upsert(task) }
-    prune(tasks.map(&:external_id))
+    ActiveRecord::Base.transaction do
+      tasks.each { |task| upsert(task) }
+      prune(tasks.map(&:external_id))
+    end
   end
 
   def upsert(task)
