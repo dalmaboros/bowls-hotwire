@@ -23,7 +23,7 @@ class TickTickSync
 
   def upsert(task)
     tick_tick_task = TickTickTask.find_or_initialize_by(external_id: task.external_id)
-    scrap = tick_tick_task.scrap || Scrap.create!(description: task.title, user: @bowl.user)
+    scrap = tick_tick_task.scrap || Scrap.new(user: @bowl.user)
     scrap.update!(description: task.title)
     tick_tick_task.update!(scrap:, project: task.project, priority: task.priority, due_at: task.due_at, all_day: task.all_day)
 
