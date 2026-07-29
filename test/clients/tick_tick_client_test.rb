@@ -52,4 +52,24 @@ class TickTickClientTest < ActiveSupport::TestCase
 
     assert_not TickTickClient.new.today.ok?
   end
+
+  test "treats a task due today in Pacific time as due today, even though the UTC calendar day has already rolled over" do
+    travel_to Time.utc(2026, 7, 16, 1, 0, 0) do # 6pm PDT on July 15th, but already July 16th in UTC
+      ENV["TICKTICK_ACCESS_TOKEN"] = "tok"
+      due_at_pacific_midnight = "2026-07-15T00:00:00-07:00"
+
+      stub_request(:get, "#{BASE}/project")
+        .to_return(body: [ { "id" => "p1", "name" => "Work" } ].to_json, headers: { "Content-Type" => "application/json" })
+      stub_request(:get, "#{BASE}/project/p1/data")
+        .to_return(
+          body: { "tasks" => [ { "id" => "t1", "title" => "Still today in Pacific time", "priority" => 0, "status" => 0, "allDay" => true, "dueDate" => due_at_pacific_midnight } ] }.to_json,
+          headers: { "Content-Type" => "application/json" }
+        )
+
+      result = TickTickClient.new.today
+
+      assert result.ok?
+      assert_equal [ "Still today in Pacific time" ], result.data.map(&:title)
+    end
+  end
 end
