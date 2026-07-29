@@ -112,12 +112,11 @@
 
     test "requires external_id to be unique" do
       TickTickTask.create!(scrap: @scrap, external_id: "abc123")
-      other_scrap = Scrap.create!(description: "Other task", user: @user)
 
-      duplicate = TickTickTask.new(scrap: other_scrap, external_id: "abc123")
+      duplicate_task = TickTickTask.new(scrap: Scrap.create!(description: "Other task", user: @user), external_id: "abc123")
 
-      assert_not duplicate.valid?
-      assert_includes duplicate.errors[:external_id], "has already been taken"
+      assert_not duplicate_task.valid?
+      assert_includes duplicate_task.errors[:external_id], "has already been taken"
     end
 
     test "belongs to a scrap" do
@@ -569,9 +568,7 @@
     end
 
     test "creates a scrap and tick_tick_task for a new fetched task" do
-      client = FakeClient.new(tasks: [ api_task(external_id: "t1", title: "Write PR description", project: "Bowls", priority: 5) ])
-
-      TickTickSync.new(bowl: @bowl, client:).call
+      TickTickSync.new(bowl: @bowl, client: FakeClient.new(tasks: [ api_task(external_id: "t1", title: "Write PR description", project: "Bowls", priority: 5) ])).call
 
       scrap = @bowl.scraps.sole
       assert_equal "Write PR description", scrap.description
@@ -761,8 +758,7 @@
     end
 
     test "cannot sync another user's bowl" do
-      other_user = User.create!(email: "other@example.com", password: "password123")
-      other_bowl = Bowl.create!(name: "Someone Else's", user: other_user, source: "ticktick_today")
+      other_bowl = Bowl.create!(name: "Someone Else's", user: User.create!(email: "other@example.com", password: "password123"), source: "ticktick_today")
 
       post bowl_tick_tick_sync_path(other_bowl)
 
