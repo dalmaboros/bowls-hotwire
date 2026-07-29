@@ -1,7 +1,8 @@
 class Scrap < ActiveRecord::Base
   belongs_to :user
-  has_many :bowl_scraps
+  has_many :bowl_scraps, dependent: :destroy
   has_many :bowls, through: :bowl_scraps
+  has_one :tick_tick_task, dependent: :destroy
 
   accepts_nested_attributes_for :bowl_scraps
 
