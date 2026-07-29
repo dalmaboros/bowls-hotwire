@@ -63,4 +63,12 @@ class TickTickSyncsControllerTest < ActionDispatch::IntegrationTest
 
     assert_redirected_to bowls_path
   end
+
+  test "cannot sync a bowl that isn't the TickTick bowl" do
+    manual_bowl = Bowl.create!(name: "Weekend Ideas", user: @user)
+
+    post bowl_tick_tick_sync_path(manual_bowl)
+
+    assert_redirected_to bowls_path
+  end
 end

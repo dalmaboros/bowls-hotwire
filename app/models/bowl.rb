@@ -6,7 +6,7 @@ class Bowl < ActiveRecord::Base
 
   validates :name, presence: :true, :uniqueness => {scope: :user_id}, length: { maximum: 40 }
   validates :user, presence: :true
-  validates :source, inclusion: { in: %w[manual ticktick_today] }
+  enum :source, { manual: "manual", ticktick_today: "ticktick_today" }, validate: true
 
   accepts_nested_attributes_for :bowl_scraps
 

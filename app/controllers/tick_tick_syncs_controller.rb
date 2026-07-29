@@ -2,7 +2,7 @@ class TickTickSyncsController < ApplicationController
   before_action :authenticate_user!
 
   def create
-    bowl = current_user.bowls.find(params[:bowl_id])
+    bowl = current_user.bowls.ticktick_today.find(params[:bowl_id])
     result = TickTickSync.new(bowl:).call
 
     flash[:alert] = "Couldn't sync from TickTick: #{result.error}" unless result.ok?
