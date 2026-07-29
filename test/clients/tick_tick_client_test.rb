@@ -9,6 +9,7 @@ class TickTickClientTest < ActiveSupport::TestCase
 
   def teardown
     ENV.delete("TICKTICK_ACCESS_TOKEN")
+    super
   end
 
   test "returns only today's incomplete tasks" do
