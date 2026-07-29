@@ -10,5 +10,8 @@ class TickTickSyncsController < ApplicationController
   rescue ActiveRecord::RecordNotFound
     flash[:notice] = "bowl #{params[:bowl_id]} not found"
     redirect_to bowls_path
+  rescue ActiveRecord::RecordInvalid => e
+    flash[:alert] = "Couldn't sync from TickTick: #{e.message}"
+    redirect_to bowl
   end
 end

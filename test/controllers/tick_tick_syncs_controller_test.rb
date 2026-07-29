@@ -35,6 +35,25 @@ class TickTickSyncsControllerTest < ActionDispatch::IntegrationTest
 
     assert_redirected_to bowl_path(@bowl)
     assert_match "Couldn't sync from TickTick", flash[:alert]
+    assert_empty @bowl.reload.scraps
+  end
+
+  test "a fetched task colliding with an existing scrap title flashes an error instead of crashing" do
+    ENV["TICKTICK_ACCESS_TOKEN"] = "tok"
+    Scrap.create!(description: "Write PR description", user: @user)
+
+    stub_request(:get, "#{BASE}/project")
+      .to_return(body: [ { "id" => "p1", "name" => "Work" } ].to_json, headers: { "Content-Type" => "application/json" })
+    stub_request(:get, "#{BASE}/project/p1/data")
+      .to_return(
+        body: { "tasks" => [ { "id" => "t1", "title" => "Write PR description", "priority" => 5, "status" => 0, "allDay" => false, "dueDate" => Time.current.iso8601 } ] }.to_json,
+        headers: { "Content-Type" => "application/json" }
+      )
+
+    post bowl_tick_tick_sync_path(@bowl)
+
+    assert_redirected_to bowl_path(@bowl)
+    assert_match "Couldn't sync from TickTick", flash[:alert]
   end
 
   test "cannot sync another user's bowl" do
