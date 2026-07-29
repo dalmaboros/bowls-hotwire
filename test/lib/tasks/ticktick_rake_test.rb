@@ -11,6 +11,7 @@ class TicktickRakeTest < ActiveSupport::TestCase
 
   def teardown
     ENV.delete("BOWLS_OWNER_EMAIL")
+    super
   end
 
   test "creates the TickTick Today bowl for the given owner" do
