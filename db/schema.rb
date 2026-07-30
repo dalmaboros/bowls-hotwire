@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2017_12_04_184856) do
+ActiveRecord::Schema[8.0].define(version: 2026_07_29_203700) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -30,6 +30,7 @@ ActiveRecord::Schema[8.0].define(version: 2017_12_04_184856) do
     t.string "description"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "source", default: "manual", null: false
   end
 
   create_table "scraps", force: :cascade do |t|
@@ -38,6 +39,19 @@ ActiveRecord::Schema[8.0].define(version: 2017_12_04_184856) do
     t.string "category"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+  end
+
+  create_table "tick_tick_tasks", force: :cascade do |t|
+    t.bigint "scrap_id", null: false
+    t.string "external_id", null: false
+    t.string "project"
+    t.integer "priority"
+    t.datetime "due_at"
+    t.boolean "all_day"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["external_id"], name: "index_tick_tick_tasks_on_external_id", unique: true
+    t.index ["scrap_id"], name: "index_tick_tick_tasks_on_scrap_id"
   end
 
   create_table "users", force: :cascade do |t|
@@ -63,4 +77,5 @@ ActiveRecord::Schema[8.0].define(version: 2017_12_04_184856) do
 
   add_foreign_key "bowl_scraps", "bowls"
   add_foreign_key "bowl_scraps", "scraps"
+  add_foreign_key "tick_tick_tasks", "scraps"
 end

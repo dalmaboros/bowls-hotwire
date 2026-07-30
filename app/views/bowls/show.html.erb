@@ -46,6 +46,9 @@
       </div> <!-- scrap-stuff -->
       <div id="bowl-stuff">
         <p><%= link_to "edit", edit_bowl_path, id: "edit-bowl" %></p>
+        <% if @bowl.tick_tick_today? %>
+          <p><%= button_to "Refresh from TickTick", bowl_tick_tick_sync_path(@bowl), method: :post %></p>
+        <% end %>
       </div> <!-- bowl stuff -->
     </div>
 </div>

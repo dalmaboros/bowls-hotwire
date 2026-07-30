@@ -35,3 +35,7 @@ group :development do
   gem 'web-console'
   gem 'spring'
 end
+
+group :test do
+  gem 'webmock'
+end

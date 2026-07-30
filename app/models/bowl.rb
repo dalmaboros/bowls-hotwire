@@ -2,9 +2,11 @@ class Bowl < ActiveRecord::Base
   belongs_to :user
   has_many :bowl_scraps
   has_many :scraps, through: :bowl_scraps
+  has_many :tick_tick_tasks, through: :scraps
 
   validates :name, presence: :true, :uniqueness => {scope: :user_id}, length: { maximum: 40 }
   validates :user, presence: :true
+  enum :source, { manual: "manual", tick_tick_today: "ticktick_today" }, validate: true
 
   accepts_nested_attributes_for :bowl_scraps
 
