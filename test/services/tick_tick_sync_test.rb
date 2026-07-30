@@ -54,6 +54,20 @@ class TickTickSyncTest < ActiveSupport::TestCase
     assert_equal 0, TickTickTask.count
   end
 
+  test "rolls back the whole batch when a later task's title collides with an existing scrap" do
+    Scrap.create!(description: "Collides", user: @user)
+
+    assert_raises(ActiveRecord::RecordInvalid) do
+      TickTickSync.new(bowl: @bowl, client: FakeClient.new(tasks: [
+        api_task(external_id: "t1", title: "Syncs fine"),
+        api_task(external_id: "t2", title: "Collides")
+      ])).call
+    end
+
+    assert_equal 0, @bowl.reload.scraps.count
+    assert_equal 0, TickTickTask.count
+  end
+
   test "leaves existing scraps untouched when the fetch fails" do
     TickTickSync.new(bowl: @bowl, client: FakeClient.new(tasks: [ api_task(external_id: "t1", title: "Stays put") ])).call
 
