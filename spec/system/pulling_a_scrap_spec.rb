@@ -15,6 +15,6 @@ RSpec.describe "Pulling a scrap", :js do
     click_on "add scrap"
     click_on "pull a scrap"
 
-    expect(page).to have_css("h2", text: "Skateboard")
+    expect(page).to have_css("h2.scrap-h2", exact_text: '"Skateboard"')
   end
 end

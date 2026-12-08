@@ -20,6 +20,6 @@ RSpec.describe "Google sign-in" do
   it "signs the user in and takes them to their bowls" do
     get user_google_oauth2_omniauth_callback_path
     follow_redirect!
-    expect(response.body).to include("new_bowl")
+    expect(response.body).to have_link("new_bowl", href: new_bowl_path)
   end
 end

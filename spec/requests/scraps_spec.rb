@@ -24,11 +24,11 @@ RSpec.describe "Scraps" do
       end
 
       it "lists the user's scraps" do
-        expect(response.body).to include(scrap.description)
+        expect(response.body).to have_link("(edit)", href: edit_scrap_path(scrap))
       end
 
       it "hides other users' scraps" do
-        expect(response.body).not_to include(other_users_scrap.description)
+        expect(response.body).to have_no_link(href: edit_scrap_path(other_users_scrap))
       end
     end
 
@@ -37,7 +37,7 @@ RSpec.describe "Scraps" do
 
       it "shows a scrap pulled from the user's bowl" do
         get bowl_scrap_path(bowl_scrap.bowl, scrap)
-        expect(response.body).to include(scrap.description)
+        expect(response.body).to have_css("h2.scrap-h2", exact_text: "\"#{scrap.description}\"")
       end
     end
 

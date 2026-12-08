@@ -14,6 +14,6 @@ RSpec.describe "Getting started" do
     fill_in "Name", with: "Chill"
     click_on "Create Bowl"
 
-    expect(page).to have_css("h2.bowl-name", text: "Chill")
+    expect(page).to have_css("h2.bowl-name", exact_text: "Chill")
   end
 end

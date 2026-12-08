@@ -44,7 +44,7 @@ RSpec.describe "Bowls" do
     describe "GET /bowls/:id" do
       it "shows the user's own bowl" do
         get bowl_path(bowl)
-        expect(response.body).to include(bowl.name)
+        expect(response.body).to have_css("h2.bowl-name", exact_text: bowl.name)
       end
 
       it "redirects away from someone else's bowl" do
