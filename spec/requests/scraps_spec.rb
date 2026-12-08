@@ -5,6 +5,7 @@ RSpec.describe "Scraps" do
   let(:other_user) { create(:user) }
   let(:scrap) { create(:scrap, user:) }
   let(:other_users_scrap) { create(:scrap, user: other_user) }
+  let(:bowl) { create(:bowl, user:) }
 
   context "when signed out" do
     it "redirects to the home page" do
@@ -32,12 +33,44 @@ RSpec.describe "Scraps" do
       end
     end
 
+    describe "GET /scraps/:id" do
+      it "shows the user's own scrap" do
+        get scrap_path(scrap)
+        expect(response.body).to have_css("h2.scrap-h2", exact_text: "\"#{scrap.description}\"")
+      end
+
+      it "redirects away from someone else's scrap" do
+        get scrap_path(other_users_scrap)
+        expect(response).to redirect_to(scraps_path)
+      end
+    end
+
     describe "GET /bowls/:bowl_id/scraps/:id" do
-      let(:bowl_scrap) { create(:bowl_scrap, bowl: create(:bowl, user:), scrap:) }
+      before { create(:bowl_scrap, bowl:, scrap:) }
 
       it "shows a scrap pulled from the user's bowl" do
-        get bowl_scrap_path(bowl_scrap.bowl, scrap)
+        get bowl_scrap_path(bowl, scrap)
         expect(response.body).to have_css("h2.scrap-h2", exact_text: "\"#{scrap.description}\"")
+      end
+
+      it "redirects away from someone else's scrap requested through the user's bowl" do
+        get bowl_scrap_path(bowl, other_users_scrap)
+        expect(response).to redirect_to(scraps_path)
+      end
+    end
+
+    describe "GET /scraps/:id/edit" do
+      it "redirects away from someone else's scrap" do
+        get edit_scrap_path(other_users_scrap)
+        expect(response).to redirect_to(scraps_path)
+      end
+    end
+
+    describe "GET /bowls/:bowl_id/scraps/:id/edit" do
+      it "redirects away from someone else's scrap requested through the user's bowl" do
+        pending "edit doesn't return after its ownership redirect, so it redirects twice and raises"
+        get edit_bowl_scrap_path(bowl, other_users_scrap)
+        expect(response).to redirect_to(scraps_path)
       end
     end
 
