@@ -10,8 +10,8 @@ gem 'nokogiri'
 gem 'omniauth'
 gem 'omniauth-google-oauth2'
 gem 'pg'
-gem 'puma', '~> 6.0'
-gem 'rails','~> 8.0'
+gem 'puma', '~> 8.1'
+gem 'rails', '~> 8.1'
 gem 'sass-rails'
 # gem 'sdoc', group: :doc
 # gem 'therubyracer', platforms: :ruby
