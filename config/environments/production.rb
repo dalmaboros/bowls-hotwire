@@ -49,6 +49,7 @@ Rails.application.configure do
   config.assume_ssl = true
   config.force_ssl = true
 
+  config.logger = ActiveSupport::TaggedLogging.logger(STDOUT)
   config.log_level = ENV.fetch("RAILS_LOG_LEVEL", "info")
 
   # Prepend all log lines with the following tags.
