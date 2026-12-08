@@ -1,0 +1,20 @@
+require "rails_helper"
+
+RSpec.describe "Pulling a scrap", :js do
+  let(:bowl) { create(:bowl, name: "Chill") }
+
+  before do
+    sign_in bowl.user
+    visit bowl_path(bowl)
+  end
+
+  it "adds a scrap to a bowl and pulls it back out" do
+    find_by_id("show-scraps-button").click
+    find_by_id("add-scraps-button").click
+    fill_in "scrap description", with: "Skateboard"
+    click_on "add scrap"
+    click_on "pull a scrap"
+
+    expect(page).to have_css("h2", text: "Skateboard")
+  end
+end

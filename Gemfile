@@ -29,10 +29,18 @@ gem 'sass-rails'
 
 group :development, :test do
   gem 'byebug'
+  gem 'factory_bot_rails'
   gem 'pry'
+  gem 'rspec-rails'
 end
 
 group :development do
   gem 'web-console'
   gem 'spring'
+end
+
+group :test do
+  gem 'capybara'
+  gem 'cuprite'
+  gem 'shoulda-matchers'
 end
